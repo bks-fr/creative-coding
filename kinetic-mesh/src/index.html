@@ -40,9 +40,16 @@
             </div>
             <div id="forceField-Group" class="control-group">
                 <label>Force Field</label>
-                <div id="force-Controls" style="display: none; margin-left: 5px; margin-top: 5px;">
+                <div id="force-Controls" style="display: none;">
                     <div id="forceStrength-Container"></div>
-                    <div id="forceMode-Container" style="margin-top: 5px;"></div>
+                    <div id="forceMode-Container" class="custom-radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="forceMode" value="Repel" checked> Repel
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="forceMode" value="Attract"> Attract
+                        </label>
+                    </div>
                 </div>
             </div>
             <div id="theme-Group" class="control-group">

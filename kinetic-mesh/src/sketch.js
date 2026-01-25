@@ -57,6 +57,24 @@ const themes = {
         particleMin: [200, 200, 200],
         particleMax: [255, 255, 255],
         lineColor: 255
+    },
+    'Golden': {
+        bg: [15, 10, 5],
+        particleMin: [218, 165, 32],
+        particleMax: [255, 215, 0],
+        lineColor: [218, 165, 32]
+    },
+    'Arctic': {
+        bg: [5, 15, 30],
+        particleMin: [0, 200, 255],
+        particleMax: [200, 255, 255],
+        lineColor: [100, 240, 255]
+    },
+    'Blueprint': {
+        bg: [0, 50, 120],
+        particleMin: [255, 255, 255],
+        particleMax: [255, 255, 255],
+        lineColor: [200, 230, 255]
     }
 };
 let currentTheme = themes['Cyberpunk'];
@@ -87,11 +105,7 @@ function setup() {
     forceStrengthSlider = createSlider(0, 5, 2, 0.5);
     forceStrengthSlider.parent('forceStrength-Container');
 
-    forceModeRadio = createRadio();
-    forceModeRadio.option('Repel');
-    forceModeRadio.option('Attract');
-    forceModeRadio.selected('Repel');
-    forceModeRadio.parent('forceMode-Container');
+    /* forceModeRadio removed in favor of HTML controls */
 
     themeSelect = createSelect();
     themeSelect.parent('theme-Group');
@@ -216,7 +230,7 @@ function draw() {
     let checkCollisions = collisionCheckbox.checked();
     let repulsion = forceFieldCheckbox.checked() && mouseIsPressed && mouseButton === LEFT;
     let forceStrength = forceStrengthSlider.value();
-    let forceMode = forceModeRadio.value();
+    let forceMode = select('input[name="forceMode"]:checked').value();
 
     // Dynamic Count Adjustment
     let targetCount = countSlider.value();

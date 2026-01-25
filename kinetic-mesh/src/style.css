@@ -93,6 +93,8 @@ canvas {
     background-color: rgba(17, 17, 17, 0.7);
     font-family: "Inter", "Roboto", "Helvetica Neue", Arial, sans-serif;
     overflow-x: hidden;
+    overflow-y: auto;
+    /* Enable vertical scrolling */
     transition: 0.3s;
     padding-top: 60px;
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
@@ -119,6 +121,8 @@ canvas {
 
 .sidebar-content {
     padding: 20px;
+    padding-bottom: 40px;
+    /* Extra space at the bottom */
     color: white;
 }
 
@@ -201,6 +205,48 @@ select {
 /* Force Field */
 #forceField-Group {
     flex-wrap: nowrap;
+}
+
+#force-Controls {
+    margin-top: 10px;
+    width: 100%;
+    overflow: hidden;
+    /* Ensure it stays within bounds */
+}
+
+#forceStrength-Container {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* Custom Radio Group */
+.custom-radio-group {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+    margin-top: 5px;
+}
+
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #ccc;
+    cursor: pointer;
+    font-weight: normal;
+    text-transform: none;
+    margin-bottom: 0;
+}
+
+.radio-item input[type="radio"] {
+    margin: 0;
+    width: auto;
+    cursor: pointer;
+    appearance: none;
+    /* Custom radio styling if desired, but default is fine for now */
+    -webkit-appearance: radio;
 }
 
 /* Splash Screen */
