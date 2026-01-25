@@ -1,5 +1,7 @@
 # Kinetic Mesh
 
+Developed with ![Antigravity IDE](https://img.shields.io/badge/Antigravity%20IDE-4285F4?logo=google&logoColor=white) ![p5.js](https://img.shields.io/badge/p5.js-ED225D?logo=p5dotjs&logoColor=white)
+
 **Kinetic Mesh** is an interactive visual simulation built with p5.js. It features a system of interconnected particles that react to physics, mouse interactions, and user-controlled parameters in real-time.
 
 ## 🚀 Features
@@ -43,4 +45,4 @@ start src/index.html
 ---
 *Generated January 2026*
 
-![Antigravity IDE](https://img.shields.io/badge/Antigravity%20IDE-Developed%20with-4285F4?logo=google&logoColor=white)
+
