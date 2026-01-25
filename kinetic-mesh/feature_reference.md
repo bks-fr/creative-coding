@@ -25,11 +25,12 @@ These controls affect the global physics and appearance of the canvas.
 | :--- | :--- | :--- |
 | **Simulation Speed** | Controls the time step of the physics engine. Can pause the simulation at 0. | `0.0` - `5.0` |
 | **Gravity** | Applies a downward force to all particles. | `0.0` - `0.5` |
-| **Enable Collisions** | Toggles elastic collisions between particles. When enabled, particles bounce off each other based on their mass/size. | `On` / `Off` |
+| **Air Resistance** | Simulates atmospheric drag, affecting how quickly particles lose rotational momentum. | `Low` - `High` |
+| **Enable Collisions** | Toggles elastic collisions. Includes rotational physics (spin) for geometric shapes based on friction. | `On` / `Off` |
 | **Force Field** | Activates a mouse-driven force field. <br> *Sub-controls appear when checked.* | `On` / `Off` |
 | ↳ **Strength** | Intensity of the force. | `0` - `5` |
 | ↳ **Mode** | Switching between pushing particles away or pulling them in. | `Repel`, `Attract` |
-| **Color Theme** | Instantly changes the color palette of the background and particles. | `Cyberpunk`, `Ocean`, `Fire`, `Forest`, `Sunset`, `Matrix`, `Monochrome` |
+| **Color Theme** | Instantly changes the color palette. | `Cyberpunk`, `Ocean`, `Fire`, `Forest`, `Sunset`, `Matrix`, `Monochrome`, `Golden`, `Arctic`, `Blueprint` |
 
 ## Particle Properties
 
@@ -37,6 +38,7 @@ These controls modify the individual characteristics of the n-body system.
 
 | Feature | Description | Range / Options |
 | :--- | :--- | :--- |
+| **Particle Shape** | Defines the geometry of the particles. Squares and Triangles support rotational physics. | `Circle`, `Square`, `Triangle` |
 | **Particle Count** | Adjusts the number of particles in the system. Note: High counts may impact performance. | `10` - `400` |
 | **Max Particle Size** | Sets the maximum possible radius for particles. | `5px` - `50px` |
 | **Pulse Mode** | Animates particle sizes using a sine wave function to create a "breathing" effect. <br> *Sub-controls appear when checked.* | `On` / `Off` |

@@ -2,6 +2,7 @@ let circles = [];
 let dragCircle = null; // The circle currently being dragged
 let speedSlider;
 let gravitySlider;
+let frictionSlider;
 let countSlider;
 let collisionCheckbox;
 let forceFieldCheckbox;
@@ -13,6 +14,7 @@ let trailsSlider;
 let sizeSlider;
 let pulseCheck;
 let pulseSpeedSlider;
+let shapeSelect;
 
 // Theme Definitions
 const themes = {
@@ -92,8 +94,20 @@ function setup() {
     gravitySlider = createSlider(0, 0.5, 0, 0.01);
     gravitySlider.parent('gravity-Group');
 
+    frictionSlider = createSlider(0, 0.2, 0.01, 0.001); // 0 = no friction, 0.2 = heavy damping
+    frictionSlider.parent('friction-Group');
+
     countSlider = createSlider(10, 400, numCircles, 1);
     countSlider.parent('count-Group');
+
+    // Shape Selector
+    shapeSelect = createSelect();
+    shapeSelect.parent('shape-Group');
+    shapeSelect.style('width', '100%');
+    shapeSelect.option('Circle');
+    shapeSelect.option('Square');
+    shapeSelect.option('Triangle');
+    shapeSelect.selected('Circle');
 
     collisionCheckbox = createCheckbox(' Collisions', false);
     collisionCheckbox.parent('collision-Group');
@@ -302,6 +316,21 @@ function resolveCollision(p1, p2) {
 
         p1.vel.add(imp1);
         p2.vel.sub(imp2);
+
+        // 3. Angular Friction / Spin
+        // Calculate the vector tangent to the collision surface
+        let tangent = createVector(-normal.y, normal.x);
+
+        // Calculate relative velocity along the tangent (shear velocity)
+        let shear = p5.Vector.dot(relVel, tangent);
+
+        // Transfer some kinetic energy to rotation (fake friction)
+        let spinForce = 0.15; // Coefficient of friction/spin transfer
+
+        // Apply changes to angular velocity
+        // Smaller particles spin faster from the same force (F=ma => a ~ 1/m, Torque ~ F*r, I ~ m*r^2 => alpha ~ 1/r)
+        p1.angleVel -= (shear / p1.r) * spinForce;
+        p2.angleVel += (shear / p2.r) * spinForce;
     }
 }
 
@@ -335,6 +364,8 @@ class Circle {
         this.r = 12;
         this.pos = createVector(random(this.r, width - this.r), random(this.r, height - this.r));
         this.vel = p5.Vector.random2D().mult(random(0.5, 2));
+        this.angle = random(TWO_PI);
+        this.angleVel = random(-0.05, 0.05);
         this.isDragging = false;
         this.setThemeColor();
     }
@@ -430,6 +461,11 @@ class Circle {
             this.pos.x = constrain(this.pos.x, this.r, width - this.r);
             this.pos.y = constrain(this.pos.y, this.r, height - this.r);
         }
+
+        // Angular Integration
+        this.angle += this.angleVel;
+        let friction = 1 - frictionSlider.value();
+        this.angleVel *= friction;
     }
 
     show() {
@@ -439,7 +475,25 @@ class Circle {
         if (this.isDragging) {
             fill(255); // White when dragging
         }
-        ellipse(this.pos.x, this.pos.y, this.r * 2);
+
+        push();
+        translate(this.pos.x, this.pos.y);
+        rotate(this.angle);
+
+        let shape = shapeSelect.value();
+        if (shape === 'Square') {
+            rectMode(CENTER);
+            rect(0, 0, this.r * 2, this.r * 2);
+        } else if (shape === 'Triangle') {
+            // Equilateral triangle
+            let side = this.r * 2.3; // Scale to match visual weight of circle
+            let h = side * (Math.sqrt(3) / 2);
+            // Center of mass adjustments could be made, but simple visual center is okay
+            triangle(0, -h / 1.7, -side / 2, h / 3, side / 2, h / 3);
+        } else {
+            ellipse(0, 0, this.r * 2);
+        }
+        pop();
     }
 
     contains(x, y) {
