@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnetic Circles - Matter.js</title>
+    <link rel="stylesheet" href="magnetic.css">
+</head>
+
+<body>
+    <div id="ui-container">
+        <h1>Magnetic Circles</h1>
+        <p>Drag circles close together to connect them!</p>
+        <a href="/" class="back-link">← Back</a>
+        <button id="reset-btn">Reset</button>
+        <div class="control">
+            <label for="distance-slider">Connection Distance: <span id="distance-value">100</span></label>
+            <input type="range" id="distance-slider" min="50" max="200" step="10" value="100">
+        </div>
+        <div class="control">
+            <label for="count-slider">Circle Count: <span id="count-value">20</span></label>
+            <input type="range" id="count-slider" min="10" max="50" step="5" value="20">
+        </div>
+    </div>
+    <button id="toggle-menu-btn">☰</button>
+    <div id="canvas-container"></div>
+    <script type="module" src="/magnetic.js"></script>
+</body>
+
+</html>

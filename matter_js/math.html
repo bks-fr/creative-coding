@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math - Units and Tens</title>
+    <link rel="stylesheet" href="math.css">
+</head>
+
+<body>
+    <div id="ui-container">
+        <h1>Units & Tens</h1>
+        <p>Connect circles to make groups of 10!</p>
+        <a href="/" class="back-link">← Back</a>
+        
+        <div class="problem">
+            <div class="equation">
+                <span id="num1" class="number">7</span>
+                <span class="operator">+</span>
+                <span id="num2" class="number">8</span>
+                <span class="equals">=</span>
+                <span id="answer" class="answer">?</span>
+            </div>
+        </div>
+        
+        <div class="answer-input-section">
+            <label for="answer-input">Your Answer:</label>
+            <input type="number" id="answer-input" placeholder="?" min="0" max="198">
+        </div>
+        
+        <button id="check-btn">Check Answer</button>
+        <button id="new-problem-btn">New Problem</button>
+        <button id="explode-btn">💥 Explode!</button>
+        <div id="feedback"></div>
+    </div>
+    <button id="toggle-menu-btn">☰</button>
+    <div id="canvas-container"></div>
+    <script type="module" src="/math.js"></script>
+</body>
+
+</html>

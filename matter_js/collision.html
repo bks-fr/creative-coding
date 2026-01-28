@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collision Filtering - Matter.js</title>
+    <link rel="stylesheet" href="collision.css">
+</head>
+
+<body>
+    <div id="ui-container">
+        <h1>Collision Filtering</h1>
+        <p>Different colored bodies only collide with specific colors.</p>
+        <a href="/" class="back-link">← Back</a>
+        <button id="spawn-btn">Spawn Bodies</button>
+        <button id="clear-btn">Clear All</button>
+        <div class="legend">
+            <div class="legend-item">
+                <span class="color-box" style="background: #f55a3c;"></span>
+                <span>Red - Collides with red & walls</span>
+            </div>
+            <div class="legend-item">
+                <span class="color-box" style="background: #f5d259;"></span>
+                <span>Yellow - Collides with yellow & walls</span>
+            </div>
+            <div class="legend-item">
+                <span class="color-box" style="background: #063e7b;"></span>
+                <span>Blue - Collides with blue & walls</span>
+            </div>
+        </div>
+    </div>
+    <div id="canvas-container"></div>
+    <script type="module" src="/collision.js"></script>
+</body>
+
+</html>

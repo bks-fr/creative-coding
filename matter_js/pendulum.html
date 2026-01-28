@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Double Pendulum - Matter.js</title>
+    <link rel="stylesheet" href="pendulum.css">
+</head>
+
+<body>
+    <div id="ui-container">
+        <h1>Double Pendulum</h1>
+        <p>Watch the chaotic motion unfold.</p>
+        <a href="/" class="back-link">← Back</a>
+        <button id="reset-btn">Reset</button>
+        <div class="control">
+            <label for="gravity-slider">Gravity: <span id="gravity-value">0.002</span></label>
+            <input type="range" id="gravity-slider" min="0.001" max="0.005" step="0.0001" value="0.002">
+        </div>
+        <div class="control">
+            <label>
+                <input type="checkbox" id="trail-toggle" checked>
+                Show Trail
+            </label>
+        </div>
+    </div>
+    <div id="canvas-container"></div>
+    <script type="module" src="/pendulum.js"></script>
+</body>
+
+</html>

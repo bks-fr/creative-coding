@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soft Body - Matter.js</title>
+    <link rel="stylesheet" href="softbody-demo.css">
+</head>
+
+<body>
+    <div id="ui-container">
+        <h1>Soft Body</h1>
+        <p>Drag and throw the squishy bodies around!</p>
+        <a href="/" class="back-link">← Back</a>
+        <button id="spawn-small-btn">Spawn Small (4x4)</button>
+        <button id="spawn-medium-btn">Spawn Medium (6x6)</button>
+        <button id="spawn-large-btn">Spawn Large (8x8)</button>
+        <button id="clear-btn">Clear All</button>
+        <div class="control">
+            <label for="stiffness-slider">Stiffness: <span id="stiffness-value">0.2</span></label>
+            <input type="range" id="stiffness-slider" min="0.05" max="0.9" step="0.05" value="0.2">
+        </div>
+    </div>
+    <div id="canvas-container"></div>
+    <script type="module" src="/softbody-demo.js"></script>
+</body>
+
+</html>
