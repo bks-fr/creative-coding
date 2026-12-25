@@ -2,29 +2,34 @@
 
 Developed with ![Antigravity IDE](https://img.shields.io/badge/Antigravity%20IDE-4285F4?logo=google&logoColor=white) ![p5.js](https://img.shields.io/badge/p5.js-ED225D?logo=p5dotjs&logoColor=white)
 
-**Kinetic Mesh** is an interactive visual simulation built with p5.js. It features a system of interconnected particles that react to physics, mouse interactions, and user-controlled parameters in real-time.
+**Kinetic Mesh** is an interactive physics toy built with p5.js. Particles tumble, stack, drift on the air and hang together in an elastic mesh that stretches and snaps.
+
+![Rubble scene in the Golden theme, with the controls open](media/SCREENSHOT_000.png)
 
 ## 🚀 Features
 
-*   **Dynamic Mesh**: Particles connect dynamically based on proximity, creating a fluid, web-like structure.
-*   **Interactive Physics**: Control gravity, **air resistance**, elastic collisions with **rotational friction**, and simulation speed.
-*   **Force Fields**: Repel or attract particles using your mouse cursor.
-*   **Customizable Aesthetics**: Switch between **10 distinct color themes**, choose **geometric shapes** (circles, squares, triangles), and toggle motion trails.
-*   **Pulse Mode**: Enable rhythmic size animations for a organic "breathing" effect.
-*   **Responsive Sidebar**: A clean, collapsible settings menu with "Glass" styling for real-time adjustments.
+*   **Rigid-body physics**: circles, triangles, squares and hexagons collide as their true shapes, with friction, spin and stable piles.
+*   **Elastic mesh**: threads are real springs. They change colour as they stretch, snap when overloaded and knit back together.
+*   **Air**: drag, wind and swirling turbulence. Small particles are carried further, and spinning ones curve.
+*   **Mutual gravity**: particles can attract or repel each other.
+*   **Cursor tools**: grab and throw, repel, attract, swirl or blast.
+*   **Five scenes**: Drift, Jelly, Rubble, Galaxy and Storm.
+*   **Ten themes**: each one is a material as well as a palette, such as neon tubes, bubbles, metal or a technical drawing.
+*   **String sliders**: every slider is a string you can pluck, and the control tray is the floor the particles rest on.
 
 ## 🎮 Controls
 
-Access the sidebar menu (☰) to tweak:
+| Key | Action |
+| :--- | :--- |
+| `Space` | Pause or play |
+| `R` | Restart the scene |
+| `C` | Show or hide the controls |
 
-*   **Environment**: Simulation Speed, Gravity, Air Resistance, Collisions, Force Fields, Themes.
-*   **Particles**: Shape, Count, Max Size, Pulse Mode, Motion Trails, Connection Width.
-
-*For a detailed breakdown of all settings, please refer to the [Feature Reference](feature_reference.md).*
+*For every setting, see the [Feature Reference](feature_reference.md).*
 
 ## 🛠️ How to Run
 
-Simply open `src/index.html` in any modern web browser. No server required.
+Open `src/index.html` in a modern web browser. No server or build step is needed, but p5.js and the fonts load from the internet.
 
 ```bash
 # MacOS
@@ -37,19 +42,22 @@ xdg-open src/index.html
 start src/index.html
 ```
 
-## 📚 Technologies
+## 🧩 Code
 
-*   [p5.js](https://p5js.org/) - Creative coding library for the web.
-*   **Vanilla JS/CSS/HTML** - Lightweight and fast.
+| File | Role |
+| :--- | :--- |
+| `src/physics.js` | Physics engine, independent of p5.js |
+| `src/sketch.js` | Drawing and pointer input |
+| `src/ui.js` | Settings, scenes and the control tray |
+| `src/themes.js` | Theme definitions |
+
+Run the physics tests with Node 20 or later:
+
+```bash
+node --test tests/physics.test.js
+```
 
 ## 🎥 Demo
 
-![SCREENSHOT](media/SCREENSHOT_000.png)
-![SCREENSHOT](media/SCREENSHOT_001.png)
-![SCREENSHOT](media/SCREENSHOT_002.png)
-
-
----
-*Generated January 2026*
-
-
+![Jelly scene in the Ocean theme](media/SCREENSHOT_001.png)
+![Storm scene in the Arctic theme](media/SCREENSHOT_002.png)
