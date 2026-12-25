@@ -1,54 +1,65 @@
 # Kinetic Mesh - Feature Reference
 
-**Version**: 1.0
-**Date**: January 2026
+**Version**: 2.0
+**Date**: December 2026
 
-## Overview
-**Kinetic Mesh** is an interactive p5.js simulation where particles form a dynamic, interconnected network. Users can manipulate the physics, aesthetics, and behavior of the system in real-time through a comprehensive control panel.
+## Layout
 
-## User Interface
+The simulation fills the window. The bar along the bottom holds the scenes, the themes and the Pause, Restart and Controls buttons. Its top edge is the floor of the simulation, so opening the controls lifts the particles instead of covering them.
 
-### Splash Screen
-- **Entry Experience**: Displays the "KINETIC MESH" title on a black background upon loading.
-- **Behavior**: Automatically fades out after 1.5 seconds to reveal the simulation.
+## Scenes
 
-### Sidebar Menu
-- **Navigation**: Accessible via a hamburger menu (☰) in the top-left corner.
-- **Organization**: Controls are grouped into "Environment Properties" and "Particle Properties" for intuitive access.
-- **Persistence**: Recent settings are applied immediately.
+Choosing a scene resets every setting except the theme and the cursor tool, then restarts. Small screens get fewer particles.
 
-## Environment Properties
+| Scene | What happens |
+| :--- | :--- |
+| **Drift** | A loose elastic mesh carried by gentle eddies |
+| **Jelly** | A soft slab drops, wobbles and settles |
+| **Rubble** | Mixed shapes fall and pile up |
+| **Galaxy** | A spinning disc held together by its own gravity |
+| **Storm** | Strong wind and turbulence keep tearing the mesh apart |
 
-These controls affect the global physics and appearance of the canvas.
+## Settings
 
-| Feature | Description | Range / Options |
+| Setting | Effect | Range |
 | :--- | :--- | :--- |
-| **Simulation Speed** | Controls the time step of the physics engine. Can pause the simulation at 0. | `0.0` - `5.0` |
-| **Gravity** | Applies a downward force to all particles. | `0.0` - `0.5` |
-| **Enable Collisions** | Toggles elastic collisions between particles. When enabled, particles bounce off each other based on their mass/size. | `On` / `Off` |
-| **Force Field** | Activates a mouse-driven force field. <br> *Sub-controls appear when checked.* | `On` / `Off` |
-| ↳ **Strength** | Intensity of the force. | `0` - `5` |
-| ↳ **Mode** | Switching between pushing particles away or pulling them in. | `Repel`, `Attract` |
-| **Color Theme** | Instantly changes the color palette of the background and particles. | `Cyberpunk`, `Ocean`, `Fire`, `Forest`, `Sunset`, `Matrix`, `Monochrome` |
+| **Gravity** | Downward pull | Off - `0.5` |
+| **Pull between particles** | Attraction or repulsion between every pair | `1` apart - `1` together |
+| **Speed** | Rate of simulated time | `0.1` - `5` |
+| **Resistance** | Air density. Wind, turbulence and curving spin all need some. | Off - `0.2` |
+| **Wind** | Steady sideways air | `5` left - `5` right |
+| **Turbulence** | Strength of the swirling eddies | Off - `8` |
+| **Shape** | Particle outline, used for collisions too | `Circle`, `Triangle`, `Square`, `Hexagon`, `Mixed` |
+| **Collisions** | Whether particles hit each other. They always hit the walls. | On / Off |
+| **Count** | Number of particles | `10` - `400` |
+| **Largest size** | Radius of the biggest particles | `5` - `50` px |
+| **Bounce** | Speed kept after an impact | `0` - `100%` |
+| **Surface grip** | Friction between touching surfaces | `0` - `100%` |
+| **Pulse** | Speed of the breathing effect | Off - `0.2` |
+| **Stiffness** | Strength of the threads. When off, they are drawn but carry no force. | Off - `100%` |
+| **Stretch before snapping** | How far past its resting length a thread can go | `10%` - `300%` |
+| **Thread width** | Line thickness | `0.1` - `5` px |
+| **Trails** | How long movement lingers on screen | Off - `90%` |
 
-## Particle Properties
+## Cursor
 
-These controls modify the individual characteristics of the n-body system.
+| Tool | Press on the canvas to |
+| :--- | :--- |
+| **Grab** | Pull a particle on an elastic. Let go while moving to throw it. |
+| **Repel** / **Attract** | Push particles away or draw them in |
+| **Swirl** | Spin nearby particles around the cursor |
+| **Blast** | Send out a shockwave |
 
-| Feature | Description | Range / Options |
-| :--- | :--- | :--- |
-| **Particle Count** | Adjusts the number of particles in the system. Note: High counts may impact performance. | `10` - `400` |
-| **Max Particle Size** | Sets the maximum possible radius for particles. | `5px` - `50px` |
-| **Pulse Mode** | Animates particle sizes using a sine wave function to create a "breathing" effect. <br> *Sub-controls appear when checked.* | `On` / `Off` |
-| ↳ **Pulse Speed** | Frequency of the size oscillation. | `0.01` - `0.2` |
-| **Motion Trails** | Controls the fade rate of the background, creating trail effects behind moving objects. | `Short` - `Long` |
-| **Connection Width** | Adjusts the stroke weight of the lines connecting proximal particles. | `0.1px` - `5.0px` |
+**Force** sets the strength of every tool except Grab.
 
-## Interactions
+## Themes
 
-### Mouse & Touch
-- **Drag Particle**: Click and hold any particle to grab and throw it. Physics (velocity) is retained upon release.
-- **Force Field**: When Force Field is enabled, holding the **Left Mouse Button** anywhere on the canvas activates the Repel or Attract force.
+`Cyberpunk`, `Ocean`, `Fire`, `Forest`, `Sunset`, `Matrix`, `Monochrome`, `Golden`, `Arctic`, `Blueprint`
 
-### System Control
-- **Restart Simulation**: A prominent button at the top of the sidebar instantly respawns all particles with random positions and velocities.
+A theme changes the colours, how particles and threads are drawn, the backdrop and the control tray. Monochrome and Arctic are light.
+
+## How the physics works
+
+- The world advances in fixed steps of 1/120 s, so behaviour does not depend on the display's refresh rate. On a machine that cannot keep up, it slows down instead of becoming unstable.
+- Contacts are solved with sequential impulses, including friction and spin.
+- Threads are damped springs solved together with the contacts, which keeps them stable at any stiffness. Each particle holds up to six.

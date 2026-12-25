@@ -5,84 +5,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kinetic Mesh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..800&family=Instrument+Sans:wght@400..600&display=swap">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
 </head>
 
 <body>
-    <div id="splash-screen">
-        <h1 class="splash-title">KINETIC MESH</h1>
-    </div>
+    <main id="stage"></main>
 
-    <button id="menu-btn">&#9776;</button>
-    <div id="sidebar" class="sidebar">
-        <a href="javascript:void(0)" id="close-btn" class="closebtn">&times;</a>
-        <div class="sidebar-content">
-            <h1 class="menu-title">KINETIC MESH</h1>
-            <h2>Settings</h2>
+    <!-- The tray's top edge is the floor of the simulation. -->
+    <section id="tray" aria-label="Simulation controls">
+        <header id="bar">
+            <h1 id="wordmark">Kinetic Mesh</h1>
+            <div id="scenes" role="group" aria-label="Scenes"></div>
+            <fieldset id="themes">
+                <legend class="visually-hidden">Theme</legend>
+            </fieldset>
+            <div id="actions">
+                <button type="button" id="pause-btn" title="Space">Pause</button>
+                <button type="button" id="restart-btn" title="R">Restart</button>
+                <button type="button" id="controls-btn" title="C" aria-expanded="false"
+                    aria-controls="controls">Controls</button>
+            </div>
+        </header>
+        <div id="controls" hidden></div>
+    </section>
 
-            <div id="restart-Group" class="control-group" style="margin-bottom: 30px;">
-                <button id="restart-btn"
-                    style="width: 100%; padding: 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);">RESTART
-                    SIMULATION</button>
-            </div>
-
-            <h3 class="section-title">Environment Properties</h3>
-
-            <div id="speed-Group" class="control-group">
-                <label>Simulation Speed</label>
-            </div>
-            <div id="gravity-Group" class="control-group">
-                <label>Gravity</label>
-            </div>
-            <div id="collision-Group" class="control-group">
-                <label>Enable Collisions</label>
-            </div>
-            <div id="forceField-Group" class="control-group">
-                <label>Force Field</label>
-                <div id="force-Controls" style="display: none;">
-                    <div id="forceStrength-Container"></div>
-                    <div id="forceMode-Container" class="custom-radio-group">
-                        <label class="radio-item">
-                            <input type="radio" name="forceMode" value="Repel" checked> Repel
-                        </label>
-                        <label class="radio-item">
-                            <input type="radio" name="forceMode" value="Attract"> Attract
-                        </label>
-                    </div>
-                </div>
-            </div>
-            <div id="theme-Group" class="control-group">
-                <label>Color Theme</label>
-            </div>
-
-            <h3 class="section-title" style="margin-top: 30px;">Particle Properties</h3>
-
-            <div id="count-Group" class="control-group">
-                <label>Particle Count</label>
-            </div>
-            <div id="size-Group" class="control-group">
-                <label>Max Particle Size</label>
-            </div>
-            <div id="pulse-Group" class="control-group">
-                <label>Pulse Mode</label>
-                <div style="display: flex; align-items: center; margin-bottom: 10px;">
-                    <input type="checkbox" id="pulse-check" style="margin-right: 10px;">
-                    <span style="font-size: 11px; color: #ccc;">Enable Pulse</span>
-                </div>
-                <div id="pulse-control-container" style="display: none;">
-                    <label style="margin-bottom: 4px;">Pulse Speed</label>
-                    <div id="pulse-slider"></div>
-                </div>
-            </div>
-            <div id="trails-Group" class="control-group">
-                <label>Motion Trails</label>
-            </div>
-            <div id="lineWidth-Group" class="control-group">
-                <label>Connection Width</label>
-            </div>
-        </div>
-    </div>
+    <script src="physics.js"></script>
+    <script src="themes.js"></script>
+    <script src="ui.js"></script>
     <script src="sketch.js"></script>
 </body>
 

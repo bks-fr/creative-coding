@@ -1,306 +1,398 @@
+:root {
+    --ground: #1b1038;
+    --tray: #2a1f46;
+    --ink: #f3ecff;
+    --thread: #5f7dff;
+    --strain: #ff3d94;
+    --quiet: color-mix(in srgb, var(--ink) 74%, var(--tray));
+    --display: "Anybody", "Avenir Next", "Trebuchet MS", sans-serif;
+    --text: "Instrument Sans", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    padding: 0;
     overflow: hidden;
-    background-color: #1a1a1a;
+    background: var(--ground);
+    color: var(--ink);
+    font: 450 13px/1.3 var(--text);
 }
 
 canvas {
     display: block;
+    touch-action: none;
 }
 
-#controls {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(5px);
-    padding: 15px;
-    border-radius: 8px;
-    color: white;
-    font-family: sans-serif;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    user-select: none;
+button,
+input {
+    font: inherit;
+    color: inherit;
 }
 
-#controls label {
-    font-size: 14px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-#restart-btn {
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    color: white;
-    padding: 8px 12px;
-    border-radius: 4px;
+button,
+label {
     cursor: pointer;
-    font-family: inherit;
-    font-size: 12px;
-    text-transform: uppercase;
-    transition: all 0.2s ease;
-    /* margin-top removed to fit in row */
 }
 
-.row-controls {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-top: 10px;
-}
-
-/* Main Controls Styling */
-/* Main Controls Styling Removed */
-
-#toggle-btn:hover {
-    background: #666;
-}
-
-/* Sidebar Styles */
-#menu-btn {
-    position: fixed;
-    top: 10px;
-    left: 10px;
-    font-size: 24px;
-    cursor: pointer;
-    background-color: #333;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 5px;
-    z-index: 2000;
-    /* Above controls */
-}
-
-#menu-btn:hover {
-    background-color: #555;
-}
-
-.sidebar {
-    height: 100%;
-    width: 250px;
-    position: fixed;
-    z-index: 3000;
-    /* Above everything */
-    top: 0;
-    left: -250px;
-    /* Hidden by default */
-    background-color: rgba(17, 17, 17, 0.7);
-    font-family: "Inter", "Roboto", "Helvetica Neue", Arial, sans-serif;
-    overflow-x: hidden;
-    overflow-y: auto;
-    /* Enable vertical scrolling */
-    transition: 0.3s;
-    padding-top: 60px;
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(5px);
-}
-
-.sidebar.open {
-    left: 0;
-}
-
-.sidebar .closebtn {
-    position: absolute;
-    top: 0;
-    right: 25px;
-    font-size: 36px;
-    margin-left: 50px;
-    color: #818181;
-    text-decoration: none;
-}
-
-.sidebar .closebtn:hover {
-    color: #f1f1f1;
-}
-
-.sidebar-content {
-    padding: 20px;
-    padding-bottom: 40px;
-    /* Extra space at the bottom */
-    color: white;
-}
-
-.sidebar-content p {
-    font-size: 18px;
-    border-bottom: 1px solid #333;
-    padding-bottom: 10px;
-}
-
-#controls-content {
-    /* Container for all actual controls */
-    display: block;
-}
-
-#lineWidth-Group,
-#trails-Group,
-#size-Group {
-    margin-top: 10px;
-    display: flex;
-    align-items: center;
-}
-
-/* Control Groups */
-.section-title {
-    font-size: 12px;
-    color: #888;
-    text-transform: uppercase;
-    margin-bottom: 15px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding-bottom: 5px;
-    letter-spacing: 1px;
-    margin-top: 20px;
-}
-
-.control-group {
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column;
-}
-
-.control-group label {
-    font-size: 11px;
-    /* Smaller as requested */
-    font-weight: 500;
-    text-transform: uppercase;
-    /* Looks cleaner small */
-    color: #ccc;
-    margin-bottom: 8px;
-    display: block;
-    letter-spacing: 0.5px;
-}
-
-/* Full Width Inputs */
-input[type=range] {
-    width: 100%;
+fieldset {
     margin: 0;
-    display: block;
-    cursor: pointer;
+    padding: 0;
+    border: 0;
+    min-width: 0;
 }
 
-select {
-    width: 100%;
-    background: #333;
-    color: white;
-    border: 1px solid #555;
-    padding: 5px;
-    border-radius: 4px;
+legend {
+    padding: 0;
 }
 
-/* Pulse Group Label override removed */
-
-/* Specific Layout Fixes */
-#lineWidth-Group,
-#trails-Group,
-#size-Group {
-    /* These were flex rows before, but column looks better for headers */
-    align-items: flex-start;
+:focus-visible,
+label:has(input:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
 }
 
-/* Force Field */
-#forceField-Group {
-    flex-wrap: nowrap;
-}
-
-#force-Controls {
-    margin-top: 10px;
-    width: 100%;
+.visually-hidden,
+.choice input,
+.toggle input,
+#themes input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
     overflow: hidden;
-    /* Ensure it stays within bounds */
+    clip-path: inset(50%);
+    outline: none;
 }
 
-#forceStrength-Container {
-    width: 100%;
-    margin-bottom: 10px;
-}
-
-/* Custom Radio Group */
-.custom-radio-group {
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-    align-items: center;
-    margin-top: 5px;
-}
-
-.radio-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    color: #ccc;
-    cursor: pointer;
-    font-weight: normal;
-    text-transform: none;
-    margin-bottom: 0;
-}
-
-.radio-item input[type="radio"] {
-    margin: 0;
-    width: auto;
-    cursor: pointer;
-    appearance: none;
-    /* Custom radio styling if desired, but default is fine for now */
-    -webkit-appearance: radio;
-}
-
-/* Splash Screen */
-#splash-screen {
+/* Tray: its top edge is the floor the particles rest on */
+#tray {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: auto 0 0;
+    background: var(--tray);
+    border-top: 2px solid var(--thread);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 28px;
+    padding: 9px 24px;
+}
+
+#wordmark {
+    margin: 0;
+    padding-top: 3px;
+    font: 750 19px/1 var(--display);
+    font-stretch: 100%;
+    white-space: nowrap;
+    animation: stretch 1.6s linear both;
+}
+
+/* The name is pulled wide and springs back once, on load */
+@keyframes stretch {
+    0% { font-stretch: 150%; }
+    15% { font-stretch: 150%; }
+    32% { font-stretch: 70%; }
+    48% { font-stretch: 122%; }
+    64% { font-stretch: 90%; }
+    80% { font-stretch: 104%; }
+    100% { font-stretch: 100%; }
+}
+
+#scenes {
+    display: flex;
+    gap: 2px;
+}
+
+#bar button {
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    white-space: nowrap;
+}
+
+#bar button:hover {
+    background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+#bar #scenes button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--tray);
+}
+
+#actions {
+    display: flex;
+    gap: 2px;
+    margin-left: auto;
+}
+
+#controls-btn {
+    min-width: 98px;
+}
+
+/* Themes: a small sample of each material; the chosen one opens to show its name */
+#themes {
+    display: flex;
+    gap: 5px;
+}
+
+#themes label {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    border-radius: 15px;
+    background: var(--swatch);
+    color: var(--swatch-ink);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 35%, transparent);
+}
+
+#themes svg {
+    width: 30px;
+    height: 30px;
+    flex: none;
+}
+
+#themes span {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: max-width 0.25s ease-out, padding 0.25s ease-out;
+}
+
+#themes label:has(:checked) {
+    box-shadow: 0 0 0 2px var(--ink);
+}
+
+#themes :checked~span {
+    max-width: 90px;
+    padding-right: 12px;
+}
+
+/* Controls */
+#controls {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px 32px;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 8px 24px 18px;
+}
+
+#controls[hidden] {
+    display: none;
+}
+
+.group.wide {
+    grid-column: span 2;
+}
+
+.group h2 {
+    margin: 0 0 8px;
+    font: 650 15px/1.2 var(--display);
+}
+
+.group-body {
+    display: grid;
+    gap: 4px 32px;
+}
+
+.wide .group-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.control {
+    min-height: 46px;
+}
+
+.control-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.control-head output,
+.toggle-state {
+    color: var(--quiet);
+    font-variant-numeric: tabular-nums;
+}
+
+/* String slider: a transparent native range input under a drawn string */
+.string {
+    position: relative;
+    height: 28px;
+}
+
+.string input {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    background-color: #000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-    transition: opacity 1s ease-out;
+    margin: 0;
+    opacity: 0;
+    cursor: grab;
+    touch-action: pan-y;
 }
 
-#splash-screen.hidden {
-    opacity: 0;
+.string input:active {
+    cursor: grabbing;
+}
+
+.string svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
     pointer-events: none;
 }
 
-.splash-title {
-    color: white;
-    font-family: "Inter", "Roboto", sans-serif;
-    font-size: 48px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    animation: pulseTitle 2s infinite ease-in-out;
+.string path,
+.toggle-thread {
+    fill: none;
+    stroke-linecap: round;
 }
 
-@keyframes pulseTitle {
-    0% {
-        opacity: 0.8;
-        transform: scale(1);
-    }
+.string-rest {
+    stroke: var(--quiet);
+    stroke-width: 1;
+    opacity: 0.6;
+}
 
-    50% {
-        opacity: 1;
-        transform: scale(1.05);
-    }
+.string-lit {
+    stroke: var(--strain);
+    stroke-width: 2.5;
+}
 
-    100% {
-        opacity: 0.8;
-        transform: scale(1);
+.string-pin {
+    fill: var(--quiet);
+}
+
+.string-bead {
+    fill: var(--ink);
+}
+
+.string input:focus-visible+svg .string-bead {
+    stroke: var(--strain);
+    stroke-width: 4;
+    paint-order: stroke;
+    r: 7px;
+}
+
+.choice>div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin: 3px 0 0 -7px;
+}
+
+.choice label {
+    padding: 3px 7px;
+    border-radius: 6px;
+    color: var(--quiet);
+}
+
+.choice label:hover {
+    color: var(--ink);
+}
+
+.choice label:has(:checked) {
+    background: var(--ink);
+    color: var(--tray);
+}
+
+.choice svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.toggle-face {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 5px 0 0 -2px;
+}
+
+.toggle svg {
+    width: 44px;
+    height: 22px;
+    fill: var(--ink);
+}
+
+.toggle-thread {
+    stroke: var(--quiet);
+    stroke-width: 1.5;
+}
+
+.toggle :checked+svg .toggle-thread {
+    stroke: var(--strain);
+    stroke-width: 2.5;
+}
+
+@media (max-width: 1100px) {
+    #controls {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
-/* Menu Title */
-.menu-title {
-    font-size: 24px;
-    margin: 0 0 20px 0;
-    padding-bottom: 10px;
-    border-bottom: 2px solid white;
-    letter-spacing: 1px;
-    font-weight: 700;
+@media (max-width: 640px) {
+    #bar {
+        gap: 6px 12px;
+        padding: 8px 12px;
+    }
+
+    #wordmark {
+        font-size: 16px;
+    }
+
+    #bar #actions button {
+        min-width: 0;
+        padding: 6px;
+    }
+
+    #scenes {
+        order: 1;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    #themes {
+        order: 2;
+        width: 100%;
+        overflow-x: auto;
+        padding: 3px;
+    }
+
+    #themes label {
+        flex: none;
+    }
+
+    #controls {
+        grid-template-columns: minmax(0, 1fr);
+        max-height: 45vh;
+        padding: 8px 16px 16px;
+    }
+
+    .group.wide {
+        grid-column: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #wordmark {
+        animation: none;
+    }
+
+    #themes span {
+        transition: none;
+    }
 }
